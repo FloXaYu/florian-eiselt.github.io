@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Florian Eiselt | IT Portfolio</title>
+
+    <meta name="description"
+          content="Persönliches IT-Portfolio von Florian Eiselt – System Administration, Microsoft, Cloud und Automation.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #ffffff;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(130, 70, 255, 0.25), transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(80, 40, 200, 0.20), transparent 35%),
+                #07050f;
+            overflow-x: hidden;
+        }
+
+        /* Galaxy stars */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(2px 2px at 20% 30%, white, transparent),
+                radial-gradient(1px 1px at 70% 20%, white, transparent),
+                radial-gradient(2px 2px at 80% 80%, white, transparent),
+                radial-gradient(1px 1px at 40% 70%, white, transparent),
+                radial-gradient(1px 1px at 60% 50%, white, transparent),
+                radial-gradient(2px 2px at 10% 80%, white, transparent);
+            background-size: 300px 300px;
+            opacity: 0.45;
+            z-index: -1;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(12px);
+            background: rgba(7, 5, 15, 0.65);
+            border-bottom: 1px solid rgba(170, 100, 255, 0.15);
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #c79cff;
+        }
+
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            margin-left: 25px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #c79cff;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border: 1px solid rgba(190, 130, 255, 0.5);
+            border-radius: 50px;
+            color: #d5b5ff;
+            background: rgba(120, 60, 220, 0.12);
+            margin-bottom: 25px;
+            box-shadow: 0 0 25px rgba(140, 70, 255, 0.15);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ffffff, #c79cff, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            color: #c8b9dc;
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #aaa0b8;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .buttons {
+            margin-top: 35px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 25px;
+            margin: 8px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            border: 1px solid rgba(190, 130, 255, 0.5);
+            background: rgba(130, 60, 220, 0.18);
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(150, 80, 255, 0.35);
+            background: rgba(150, 80, 255, 0.3);
+        }
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 100px 25px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 45px;
+            color: #d4b5ff;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            padding: 28px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(180, 120, 255, 0.16);
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(190, 130, 255, 0.5);
+            box-shadow: 0 10px 40px rgba(120, 60, 220, 0.15);
+        }
+
+        .card h3 {
+            color: #d3b1ff;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #a9a0b2;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: #777;
+            border-top: 1px solid rgba(180, 120, 255, 0.1);
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                padding: 18px 5%;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 0.85rem;
+            }
+
+            section {
+                padding: 75px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">FE // IT</div>
+
+    <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+    </div>
+</nav>
+
+<header class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            🚀 IT Portfolio
+        </div>
+
+        <h1>Florian Eiselt</h1>
+
+        <h2>
+            IT Support · System Administration · Cloud
+        </h2>
+
+        <p>
+            Willkommen auf meinem persönlichen IT-Portfolio.
+            Hier dokumentiere ich meinen Weg von IT Support
+            über System Administration bis hin zu Microsoft Cloud
+            und zukünftigen Cloud-Engineering- und DevOps-Themen.
+        </p>
+
+        <div class="buttons">
+            <a class="button" href="#projects">Meine Projekte</a>
+            <a class="button" href="#skills">Meine Skills</a>
+        </div>
+
+    </div>
+
+</header>
+
+<section id="about">
+
+    <h2 class="section-title">Über mich</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🧑‍💻 IT Support</h3>
+            <p>
+                Erfahrung im technischen Support und in der
+                Betreuung von Anwendern und IT-Systemen.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🖥️ Administration</h3>
+            <p>
+                Mein nächstes Ziel ist der Ausbau meiner
+                praktischen Erfahrung in der Systemadministration.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>☁️ Cloud</h3>
+            <p>
+                Langfristig möchte ich mich im Microsoft-
+                und Azure-Umfeld Richtung Cloud Engineering
+                und DevOps entwickeln.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="skills">
+
+    <h2 class="section-title">Skills & Learning</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Microsoft</h3>
+            <p>
+                Windows · Microsoft 365 · Active Directory ·
+                Entra ID
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Infrastructure</h3>
+            <p>
+                Windows Server · Networking · DNS · DHCP ·
+                Troubleshooting
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Automation</h3>
+            <p>
+                PowerShell · Scripting · zukünftige
+                Infrastructure-as-Code-Themen
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Cloud</h3>
+            <p>
+                Azure · Cloud Administration ·
+                zukünftige DevOps-Themen
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="projects">
+
+    <h2 class="section-title">Projects</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🌌 Portfolio</h3>
+            <p>
+                Dieses Portfolio wird mit GitHub Pages entwickelt
+                und kontinuierlich erweitert.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🏅 Microsoft Learning</h3>
+            <p>
+                Hier werden zukünftig meine Microsoft Applied
+                Skills, Zertifikate und Lernfortschritte dokumentiert.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🔧 Homelab</h3>
+            <p>
+                Zukünftige praktische Projekte rund um
+                Windows Server, Active Directory, PowerShell
+                und Cloud.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Florian Eiselt · IT Portfolio
+</footer>
+
+</body>
+</html>
