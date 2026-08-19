@@ -214,6 +214,224 @@
                 padding: 75px 20px;
             }
         }
+
+        /* =========================
+   MY JOURNEY
+   ========================= */
+
+.journey-intro {
+    max-width: 760px;
+    margin: -20px auto 70px;
+    text-align: center;
+    color: #aaa0b8;
+    line-height: 1.8;
+    font-size: 1.08rem;
+}
+
+.journey {
+    position: relative;
+    max-width: 900px;
+    margin: auto;
+    padding: 20px 0 40px;
+}
+
+.journey-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        to bottom,
+        rgba(150, 80, 255, 0.15),
+        rgba(190, 120, 255, 0.9),
+        rgba(120, 70, 255, 0.25)
+    );
+    box-shadow:
+        0 0 10px rgba(170, 90, 255, 0.45),
+        0 0 30px rgba(110, 50, 255, 0.2);
+}
+
+.journey-item {
+    position: relative;
+    width: 50%;
+    padding: 20px 50px 55px;
+}
+
+.journey-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+}
+
+.journey-item:nth-child(even) {
+    left: 50%;
+    text-align: left;
+}
+
+.journey-dot {
+    position: absolute;
+    top: 25px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: bold;
+    background: radial-gradient(
+        circle,
+        #d7b4ff 0%,
+        #8b42ff 45%,
+        #4d1fb8 100%
+    );
+    border: 2px solid rgba(220, 185, 255, 0.75);
+    box-shadow:
+        0 0 12px rgba(175, 95, 255, 0.85),
+        0 0 35px rgba(120, 55, 255, 0.45);
+    z-index: 2;
+}
+
+.journey-item:nth-child(odd) .journey-dot {
+    right: -21px;
+}
+
+.journey-item:nth-child(even) .journey-dot {
+    left: -21px;
+}
+
+.journey-card {
+    padding: 28px;
+    border-radius: 22px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(160, 90, 255, 0.12),
+            rgba(255, 255, 255, 0.035)
+        );
+    border: 1px solid rgba(190, 130, 255, 0.20);
+    backdrop-filter: blur(14px);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.06),
+        0 10px 40px rgba(60, 20, 120, 0.15);
+    transition: transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.journey-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(205, 160, 255, 0.55);
+    box-shadow:
+        0 15px 45px rgba(105, 45, 200, 0.25),
+        0 0 30px rgba(155, 80, 255, 0.10);
+}
+
+.journey-year {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    color: #bd8cff;
+    font-weight: bold;
+}
+
+.journey-card h3 {
+    color: #e4ccff;
+    font-size: 1.35rem;
+    margin-bottom: 16px;
+}
+
+.journey-card p {
+    color: #b7acbf;
+    line-height: 1.75;
+    margin-bottom: 14px;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.tech-tags span {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    color: #dbc2ff;
+    background: rgba(130, 65, 235, 0.12);
+    border: 1px solid rgba(180, 105, 255, 0.22);
+}
+
+.future-card {
+    border-color: rgba(180, 110, 255, 0.35);
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(150, 70, 255, 0.18),
+            transparent 35%
+        ),
+        rgba(255, 255, 255, 0.04);
+}
+
+.final-dot {
+    background: radial-gradient(
+        circle,
+        #efe0ff 0%,
+        #b96cff 40%,
+        #6724d6 100%
+    );
+}
+
+.journey-ending {
+    margin-top: 24px !important;
+    color: #d5b1ff !important;
+    font-weight: bold;
+    font-size: 1.05rem;
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+
+    .journey {
+        padding-left: 28px;
+    }
+
+    .journey-line {
+        left: 11px;
+        transform: none;
+    }
+
+    .journey-item,
+    .journey-item:nth-child(even),
+    .journey-item:nth-child(odd) {
+        width: 100%;
+        left: 0;
+        padding: 20px 0 35px 30px;
+        text-align: left;
+    }
+
+    .journey-item:nth-child(odd) .journey-dot,
+    .journey-item:nth-child(even) .journey-dot {
+        left: -38px;
+        right: auto;
+    }
+
+    .journey-card {
+        padding: 22px;
+    }
+
+    .journey-intro {
+        margin-bottom: 45px;
+        font-size: 1rem;
+    }
+}
+        
     </style>
 </head>
 
@@ -261,33 +479,163 @@
 
 <section id="about">
 
-    <h2 class="section-title">Über mich</h2>
+    <h2 class="section-title">My Journey</h2>
 
-    <div class="cards">
+    <p class="journey-intro">
+        Mein Weg in die IT war kein klassischer – meine Begeisterung für Technik
+        begann jedoch schon lange bevor IT mein Beruf wurde.
+    </p>
 
-        <div class="card">
-            <h3>🧑‍💻 IT Support</h3>
-            <p>
-                Erfahrung im technischen Support und in der
-                Betreuung von Anwendern und IT-Systemen.
-            </p>
+    <div class="journey">
+
+        <div class="journey-line"></div>
+
+        <div class="journey-item">
+            <div class="journey-dot">01</div>
+            <div class="journey-card">
+                <span class="journey-year">CA. 7 JAHRE</span>
+                <h3>🛠️ Mein Start im Handwerk</h3>
+
+                <p>
+                    Mit 16 Jahren begann ich meine Ausbildung zum Maler und arbeitete
+                    anschließend rund sieben Jahre in diesem Beruf.
+                </p>
+
+                <p>
+                    Besonders gefallen haben mir die kreative Arbeit und das sichtbare
+                    Ergebnis am Ende eines Projekts. Gleichzeitig lernte ich,
+                    sorgfältig und selbstständig zu arbeiten, Verantwortung zu übernehmen,
+                    kundenorientiert zu handeln und Probleme direkt vor Ort zu lösen.
+                </p>
+            </div>
         </div>
 
-        <div class="card">
-            <h3>🖥️ Administration</h3>
-            <p>
-                Mein nächstes Ziel ist der Ausbau meiner
-                praktischen Erfahrung in der Systemadministration.
-            </p>
+        <div class="journey-item">
+            <div class="journey-dot">02</div>
+            <div class="journey-card">
+                <span class="journey-year">SEIT DER KINDHEIT</span>
+                <h3>🖥️ Technik war schon immer da</h3>
+
+                <p>
+                    Schon mit etwa sieben Jahren begann ich, mich intensiv mit PCs
+                    und Spielen zu beschäftigen.
+                </p>
+
+                <p>
+                    PCs zusammenbauen, Windows installieren, Hardware austauschen,
+                    Systeme optimieren, Tweaken und Fehler suchen gehörten für mich
+                    schon früh dazu. Bei Freunden und Familie wurde ich schnell zum
+                    Ansprechpartner für technische Probleme.
+                </p>
+
+                <p>
+                    Wenn ein PC nicht bootete oder ein Spiel nicht funktionierte,
+                    konnte ich mich stundenlang damit beschäftigen, bis ich die
+                    Ursache gefunden und eine Lösung entwickelt hatte.
+                </p>
+            </div>
         </div>
 
-        <div class="card">
-            <h3>☁️ Cloud</h3>
-            <p>
-                Langfristig möchte ich mich im Microsoft-
-                und Azure-Umfeld Richtung Cloud Engineering
-                und DevOps entwickeln.
-            </p>
+        <div class="journey-item">
+            <div class="journey-dot">03</div>
+            <div class="journey-card">
+                <span class="journey-year">VOR CA. 1,5–2 JAHREN</span>
+                <h3>💻 Mein Quereinstieg in die IT</h3>
+
+                <p>
+                    Irgendwann wurde aus meinem privaten Interesse der Wunsch,
+                    IT auch beruflich zu machen.
+                </p>
+
+                <p>
+                    Nach längerer Beschäftigung mit diesem Gedanken und mehreren
+                    Bewerbungen wagte ich den Schritt als Quereinsteiger in die IT.
+                    Mein Einstieg begann im 1st-Level-Support bei der Bundesagentur
+                    für Arbeit.
+                </p>
+            </div>
+        </div>
+
+        <div class="journey-item">
+            <div class="journey-dot">04</div>
+            <div class="journey-card">
+                <span class="journey-year">HEUTE</span>
+                <h3>🧠 Mehr Verantwortung</h3>
+
+                <p>
+                    Heute arbeite ich im 1st- und 2nd-Level-Support und beschäftige
+                    mich täglich mit der Analyse und Lösung technischer Probleme.
+                </p>
+
+                <p>
+                    Zusätzlich übernehme ich Aufgaben im Bereich der
+                    Qualitätsbewertung. Dabei konnte ich meine technische,
+                    strukturierte und lösungsorientierte Arbeitsweise weiterentwickeln.
+                </p>
+            </div>
+        </div>
+
+        <div class="journey-item">
+            <div class="journey-dot">05</div>
+            <div class="journey-card">
+                <span class="journey-year">CURRENT FOCUS</span>
+                <h3>⚙️ Von Support zu Administration</h3>
+
+                <p>
+                    Mein nächster Schritt ist die Systemadministration.
+                    Deshalb erweitere ich mein Wissen kontinuierlich in Bereichen wie:
+                </p>
+
+                <div class="tech-tags">
+                    <span>Windows Server</span>
+                    <span>Active Directory</span>
+                    <span>DNS</span>
+                    <span>DHCP</span>
+                    <span>Microsoft 365</span>
+                    <span>Entra ID</span>
+                    <span>Intune</span>
+                    <span>PowerShell</span>
+                    <span>Networking</span>
+                </div>
+
+                <p>
+                    Dabei ist mir wichtig, nicht nur Theorie zu lernen, sondern
+                    mein Wissen Schritt für Schritt praktisch anzuwenden.
+                </p>
+            </div>
+        </div>
+
+        <div class="journey-item">
+            <div class="journey-dot final-dot">06</div>
+            <div class="journey-card future-card">
+                <span class="journey-year">MY NEXT LEVEL</span>
+                <h3>☁️ Cloud Engineering</h3>
+
+                <p>
+                    Langfristig möchte ich mich in Richtung Cloud Engineering
+                    und perspektivisch DevOps entwickeln.
+                </p>
+
+                <p>
+                    Mich begeistert die Verbindung aus Systemadministration,
+                    Netzwerken, Security, Automatisierung und Cloud-Technologien.
+                    Mein Ziel ist es, größere Umgebungen zu verstehen, aufzubauen
+                    und zunehmend zu automatisieren.
+                </p>
+
+                <div class="tech-tags">
+                    <span>Azure</span>
+                    <span>Automation</span>
+                    <span>Infrastructure as Code</span>
+                    <span>Terraform</span>
+                    <span>Docker</span>
+                    <span>DevOps</span>
+                </div>
+
+                <p class="journey-ending">
+                    Ich bin noch nicht am Ziel – und genau das ist der Punkt.
+                </p>
+            </div>
         </div>
 
     </div>
